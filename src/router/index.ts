@@ -426,6 +426,22 @@ export const asyncRoutes: RouteConfig[] = [
     ]
   },
   {
+    path: '/employee',
+    component: Layout,
+    children: [
+      {
+        path: 'index',
+        component: () => import(/* webpackChunkName: "employee" */ '@/views/employee/index.vue'),
+        name: 'Employee',
+        meta: {
+          title: '人员管理',
+          icon: 'peoples',
+          noCache: true
+        }
+      }
+    ]
+  },
+  {
     path: 'https://github.com/Armour/vue-typescript-admin-template',
     meta: {
       title: 'externalLink',
