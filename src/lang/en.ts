@@ -62,7 +62,8 @@ export default {
     clipboard: 'Clipboard',
     i18n: 'I18n',
     externalLink: 'External Link',
-    profile: 'Profile'
+    profile: 'Profile',
+    employee: 'Employee Management'
   },
   navbar: {
     logOut: 'Log Out',
