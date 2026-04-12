@@ -29,6 +29,8 @@ export interface ITransactionData {
   username: string
   price: number
   status: string
+  day: string
+  businessLine: string
 }
 
 export interface IUserData {
