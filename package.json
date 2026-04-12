@@ -44,6 +44,7 @@
     "vue-count-to": "^1.0.13",
     "vue-i18n": "^8.24.2",
     "vue-image-crop-upload": "^2.5.0",
+    "vue-loader": "^15.11.1",
     "vue-property-decorator": "^9.1.2",
     "vue-router": "^3.5.1",
     "vue-splitpane": "^1.0.6",
@@ -102,12 +103,14 @@
     "style-resources-loader": "^1.4.1",
     "swagger-routes-express": "^3.3.0",
     "ts-jest": "^26.5.4",
-    "ts-node-dev": "^1.1.6",
+    "ts-node-dev": "^1.1.8",
     "typescript": "4.2.3",
     "vue-cli-plugin-element": "^1.0.1",
     "vue-cli-plugin-style-resources-loader": "^0.1.5",
     "vue-template-compiler": "^2.6.12",
-    "webpack": "^5.30.0"
+    "webpack": "^4.47.0",
+    "webpack-cli": "^4.10.0",
+    "webpack-dev-server": "^3.11.3"
   },
   "bugs": {
     "url": "https://github.com/armour/vue-typescript-admin-template/issues"

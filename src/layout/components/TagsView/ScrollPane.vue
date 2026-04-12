@@ -44,13 +44,13 @@ export default class extends Vue {
     const container = (this.$refs.scrollContainer as Vue).$el as HTMLElement
     const containerWidth = container.offsetWidth
     const scrollWrapper = this.scrollWrapper
-    const tagList = this.$parent.$refs.tag as any[]
+    const tagList = (this.$parent?.$refs as any)?.tag as any[]
 
     let firstTag = null
     let lastTag = null
 
     // find first tag and last tag
-    if (tagList.length > 0) {
+    if (tagList && tagList.length > 0) {
       firstTag = tagList[0]
       lastTag = tagList[tagList.length - 1]
     }

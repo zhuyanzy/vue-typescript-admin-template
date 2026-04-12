@@ -433,6 +433,22 @@ export const asyncRoutes: RouteConfig[] = [
     }
   },
   {
+    path: '/employee',
+    component: Layout,
+    redirect: '/employee/list',
+    children: [
+      {
+        path: 'list',
+        component: () => import(/* webpackChunkName: "employee" */ '@/views/employee/index.vue'),
+        name: 'Employee',
+        meta: {
+          title: 'employee',
+          icon: 'peoples'
+        }
+      }
+    ]
+  },
+  {
     path: '*',
     redirect: '/404',
     meta: { hidden: true }

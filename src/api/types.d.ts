@@ -42,3 +42,17 @@ export interface IUserData {
   introduction: string
   roles: string[]
 }
+
+export interface IEmployeeData {
+  id: number
+  name: string
+  employeeId: string
+  department: string
+  position: string
+  email: string
+  phone: string
+  status: string
+  joinDate: string
+  avatar: string
+  introduction: string
+}
