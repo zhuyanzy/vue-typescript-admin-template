@@ -2,6 +2,15 @@
   <div class="dashboard-editor-container">
     <github-corner class="github-corner" />
 
+    <!-- 高级筛选栏 -->
+    <search-form
+      @search="handleSearch"
+      @reset="handleReset"
+      @filter-change="handleFilterChange"
+      @date-drill-down="handleDateDrillDown"
+      @clear-drill-down="handleClearDrillDown"
+    />
+
     <panel-group @handle-set-line-chart-data="handleSetLineChartData" />
 
     <el-row style="background:#fff;padding:16px 16px 0;margin-bottom:32px;">
@@ -15,7 +24,7 @@
         :lg="8"
       >
         <div class="chart-wrapper">
-          <radar-chart />
+          <radar-chart ref="radarChart" />
         </div>
       </el-col>
       <el-col
@@ -33,7 +42,10 @@
         :lg="8"
       >
         <div class="chart-wrapper">
-          <bar-chart />
+          <bar-chart
+            ref="barChart"
+            @chart-click="handleBarChartClick"
+          />
         </div>
       </el-col>
     </el-row>
@@ -47,7 +59,7 @@
         :xl="{span: 12}"
         style="padding-right:8px;margin-bottom:30px;"
       >
-        <transaction-table />
+        <transaction-table ref="transactionTable" />
       </el-col>
       <el-col
         :xs="{span: 24}"
@@ -74,8 +86,8 @@
 </template>
 
 <script lang="ts">
-import 'echarts/theme/macarons.js' // Theme used in BarChart, LineChart, PieChart and RadarChart
-import { Component, Vue } from 'vue-property-decorator'
+import 'echarts/theme/macarons.js'
+import { Component, Vue, Ref } from 'vue-property-decorator'
 import GithubCorner from '@/components/GithubCorner/index.vue'
 import BarChart from './components/BarChart.vue'
 import BoxCard from './components/BoxCard.vue'
@@ -85,6 +97,8 @@ import PieChart from './components/PieChart.vue'
 import RadarChart from './components/RadarChart.vue'
 import TodoList from './components/TodoList/index.vue'
 import TransactionTable from './components/TransactionTable.vue'
+import SearchForm from './components/SearchForm.vue'
+import { DashboardModule, IFilterCondition } from '@/store/modules/dashboard'
 
 const lineChartData: { [type: string]: ILineChartData } = {
   newVisitis: {
@@ -116,14 +130,84 @@ const lineChartData: { [type: string]: ILineChartData } = {
     PieChart,
     RadarChart,
     TodoList,
-    TransactionTable
+    TransactionTable,
+    SearchForm
   }
 })
 export default class extends Vue {
+  @Ref('barChart') private barChartRef!: BarChart
+  @Ref('radarChart') private radarChartRef!: RadarChart
+  @Ref('transactionTable') private transactionTableRef!: TransactionTable
+
   private lineChartData = lineChartData.newVisitis
+  private currentFilters: IFilterCondition = {
+    dateRange: [],
+    businessLine: '',
+    status: ''
+  }
 
   private handleSetLineChartData(type: string) {
     this.lineChartData = lineChartData[type]
+  }
+
+  // 处理柱状图点击事件 - 图表联动
+  private handleBarChartClick(event: { date: string | null; data: any }) {
+    console.log('柱状图点击:', event)
+    // 更新雷达图和表格
+    this.updateChartsAndTable()
+  }
+
+  // 处理搜索
+  private handleSearch(filters: IFilterCondition) {
+    console.log('执行搜索:', filters)
+    this.currentFilters = filters
+    this.updateChartsAndTable()
+  }
+
+  // 处理重置
+  private handleReset() {
+    console.log('重置筛选条件')
+    this.currentFilters = {
+      dateRange: [],
+      businessLine: '',
+      status: ''
+    }
+    this.updateChartsAndTable()
+  }
+
+  // 处理筛选条件变化
+  private handleFilterChange(filters: IFilterCondition) {
+    console.log('筛选条件变化:', filters)
+    this.currentFilters = filters
+    this.updateChartsAndTable()
+  }
+
+  // 处理日期下钻
+  private handleDateDrillDown(date: string) {
+    console.log('日期下钻:', date)
+    this.updateChartsAndTable()
+  }
+
+  // 处理清除下钻
+  private handleClearDrillDown() {
+    console.log('清除日期下钻')
+    this.updateChartsAndTable()
+  }
+
+  // 更新图表和表格
+  private updateChartsAndTable() {
+    // 更新柱状图
+    if (this.barChartRef) {
+      this.barChartRef.updateData(this.currentFilters)
+    }
+    // 更新雷达图
+    if (this.radarChartRef) {
+      this.radarChartRef.updateData(this.currentFilters)
+    }
+    // 更新表格
+    if (this.transactionTableRef) {
+      this.transactionTableRef.updateData(this.currentFilters)
+    }
   }
 }
 </script>
