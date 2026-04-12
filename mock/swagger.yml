@@ -19,6 +19,8 @@ tags:
     description: Transactions data related api.
   - name: users
     description: Users related api.
+  - name: employees
+    description: Employees related api.
 paths:
   /articles:
     get:
@@ -683,6 +685,218 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         404:
           $ref: '#/components/responses/NotFound'
+  /employees:
+    get:
+      tags:
+        - employees
+      summary: Get Employee List
+      description: Return a list of employees.
+      operationId: getEmployees
+      parameters:
+        - name: name
+          in: query
+          description: Used to filter employees by name.
+          schema:
+            type: string
+        - name: department
+          in: query
+          description: Used to filter employees by department.
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Used to filter employees by status.
+          schema:
+            type: string
+            enum:
+              - active
+              - inactive
+        - name: page
+          in: query
+          description: The wanted page number.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+        - name: limit
+          in: query
+          description: The maximum number of employees returned for one page.
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            maximum: 50
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    format: int32
+                  data:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        format: int32
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Employee'
+    post:
+      tags:
+        - employees
+      summary: Create New Employee
+      description: Create a new employee.
+      operationId: createEmployee
+      security:
+        - AccessTokenAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                employee:
+                  $ref: '#/components/schemas/Employee'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    format: int32
+                  data:
+                    type: object
+                    properties:
+                      employee:
+                        $ref: '#/components/schemas/Employee'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+  /employees/{id}:
+    get:
+      tags:
+        - employees
+      summary: Get Employee Detail
+      description: Get employee detail by ID.
+      operationId: getEmployee
+      security:
+        - AccessTokenAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Employee id.
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    format: int32
+                  data:
+                    type: object
+                    properties:
+                      employee:
+                        $ref: '#/components/schemas/Employee'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        404:
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags:
+        - employees
+      summary: Update Employee Detail
+      description: Update employee detail by ID.
+      operationId: updateEmployee
+      security:
+        - AccessTokenAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Employee id.
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                employee:
+                  $ref: '#/components/schemas/Employee'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    format: int32
+                  data:
+                    type: object
+                    properties:
+                      employee:
+                        $ref: '#/components/schemas/Employee'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        404:
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags:
+        - employees
+      summary: Delete Employee
+      description: Delete employee by ID.
+      operationId: deleteEmployee
+      security:
+        - AccessTokenAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Employee id.
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    format: int32
+                  message:
+                    type: string
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        404:
+          $ref: '#/components/responses/NotFound'
   /users/info:
     post:
       tags:
@@ -914,6 +1128,50 @@ components:
         - username
         - password
         - roles
+    Employee:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          example: John Doe
+        position:
+          type: string
+          example: Manager
+        department:
+          type: string
+          example: Technology
+        email:
+          type: string
+          example: john.doe@example.com
+        phone:
+          type: string
+          example: 13800138000
+        status:
+          type: string
+          enum:
+            - active
+            - inactive
+        joinDate:
+          type: string
+          format: date
+          example: '2020-01-01'
+        avatar:
+          type: string
+          format: url
+        address:
+          type: string
+          example: Beijing, China
+        introduction:
+          type: string
+          example: Senior manager with 10 years experience
+      required:
+        - id
+        - name
+        - position
+        - department
     Timestamp:
       oneOf:
       - type: integer
