@@ -62,7 +62,9 @@ export default {
     clipboard: '粘贴板',
     i18n: '国际化',
     externalLink: '外链',
-    profile: '个人中心'
+    profile: '个人中心',
+    personnel: '人员管理',
+    employeeList: '员工列表'
   },
   navbar: {
     logOut: '退出登录',
@@ -132,7 +134,26 @@ export default {
     draft: '草稿',
     delete: '删除',
     cancel: '取 消',
-    confirm: '确 定'
+    confirm: '确 定',
+    detail: '详情',
+    employeeName: '姓名',
+    employeePosition: '职位',
+    employeeDepartment: '部门',
+    employeeEmail: '邮箱',
+    employeePhone: '电话',
+    employeeStatus: '状态',
+    employeeJoinDate: '入职日期',
+    employeeAddress: '地址',
+    employeeIntroduction: '简介',
+    addEmployee: '添加员工',
+    editEmployee: '编辑员工',
+    deleteConfirm: '确定要删除该员工吗？',
+    deleteSuccess: '删除成功',
+    createSuccess: '创建成功',
+    updateSuccess: '更新成功',
+    operationConfirm: '确认操作',
+    active: '在职',
+    inactive: '离职'
   },
   example: {
     warning: '创建和编辑页面是不能被 keep-alive 缓存的，因为keep-alive 的 include 目前不支持根据路由来缓存，所以目前都是基于 component name 来进行缓存的。如果你想类似的实现缓存效果，可以使用 localStorage 等浏览器缓存方案。或者不要使用 keep-alive 的 include，直接缓存所有页面。详情见'
